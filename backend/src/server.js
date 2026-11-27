@@ -15,7 +15,55 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
 
-// GET - Fetch all Games
+// -------- //
+// CATEGORY
+// GET
+app.get("/category", async (req, res) => {
+  try {
+    const result = await category.find();
+
+    if (!result) {
+      return res.status(404).json({
+        message: "No Category Found.",
+      });
+    }
+
+    res.status(200).json({
+      message: "Categories Found.",
+      data: result,
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: error.message,
+    });
+  }
+});
+
+// GET by ID
+app.get("/category/:id", async (req, res) => {
+  try {
+    const result = await category.find({ categoryId: req.params.id });
+
+    if (!result) {
+      return res.status(404).json({
+        message: "No Category Found.",
+      });
+    }
+
+    res.status(200).json({
+      message: "Categories Found.",
+      data: result,
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: error.message,
+    });
+  }
+});
+
+// ----- //
+// GAMES
+// GET
 app.get("/games", async (req, res) => {
   try {
     const result = await game.find();
@@ -26,7 +74,10 @@ app.get("/games", async (req, res) => {
       });
     }
 
-    res.status(200).json(result);
+    res.status(200).json({
+      message: "Fetched Successfully.",
+      data: result,
+    });
   } catch (error) {
     res.status(400).json({
       message: error.message,
@@ -34,18 +85,21 @@ app.get("/games", async (req, res) => {
   }
 });
 
-// GET (id) - Fetch Game by ID
-app.get("/games", async (req, res) => {
+// GET by ID
+app.get("/games/:id", async (req, res) => {
   try {
-    const result = await game.find();
+    const result = await game.find({ _id: req.params.id });
 
     if (!result) {
       return res.status(404).json({
-        message: "No games found",
+        message: "No game found",
       });
     }
 
-    res.status(200).json(result);
+    res.status(200).json({
+      message: "Fetched Successfully.",
+      data: result,
+    });
   } catch (error) {
     res.status(400).json({
       message: error.message,
@@ -53,7 +107,7 @@ app.get("/games", async (req, res) => {
   }
 });
 
-// POST - Add New Games
+// POST
 app.post("/games", async (req, res) => {
   try {
     const result = await game.create(req.body);
@@ -69,17 +123,13 @@ app.post("/games", async (req, res) => {
   }
 });
 
-// PUT - Update Game by ID
+// PUT
 app.put("/games/:id", async (req, res) => {
   try {
     const result = await game.findByIdAndUpdate(req.params.id, req.body);
 
-    res.status(404).json({
-      message: "Update Failed.",
-    });
-
     res.status(200).json({
-      message: "Record Updated Successfully",
+      message: "Record Updated Successfully.",
       data: result,
     });
   } catch (error) {
@@ -89,18 +139,18 @@ app.put("/games/:id", async (req, res) => {
   }
 });
 
-// DELETE - Delete Game by ID
+// DELETE
 app.delete("/games/:id", async (req, res) => {
   try {
     const result = await game.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
-      message: "Game Deleted Successfully.",
+      message: "Record Deleted Successfully.",
       data: result,
     });
   } catch (error) {
     res.status(400).json({
-      message: "Delete Failed: " + error.message,
+      message: error.message,
     });
   }
 });
@@ -110,7 +160,7 @@ const startServer = async () => {
     await connectDB();
 
     app.listen(PORT, () => {
-      console.log(`Server running on Port: ${PORT}`);
+      console.log(`Server running on http://localhost:${PORT}`);
     });
   } catch (error) {
     console.log("Server Error:", error.message);
