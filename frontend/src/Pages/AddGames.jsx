@@ -1,112 +1,239 @@
-import axios from 'axios';
-import React, { useEffect, useState } from 'react'
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function AddGames() {
-    const [categories, setCategories] = useState([]);
+  const navi = useNavigate();
+  const [games, setGames] = useState({
+    name: "",
+    price: "",
+    categoryId: "",
+    platform: "",
+    developer: "",
+    publisher: "",
+    releaseDate: "",
+    rating: "",
+    reviewCount: "",
+    description: "",
+    isStock: true,
+    stock: "",
+  });
+  const [categories, setCategories] = useState([]);
 
-    const fetchCateogries = async () => {
-        try {
-            const result = await axios('http://localhost:3000/category');
+  const BASE_URL = import.meta.env.VITE_BASE_URL;
 
-            setCategories(result.data.data);
-        } catch (error) {
-            console.log(error.message)
-        }
+  const fetchCateogries = async () => {
+    try {
+      const result = await axios.get(`${BASE_URL}/category`);
+
+      setCategories(result.data.data);
+    } catch (error) {
+      console.log(error.message);
     }
+  };
 
-    useEffect(() => {
-        fetchCateogries();
-    }, [])
+  useEffect(() => {
+    fetchCateogries();
+  }, []);
 
-    const handleChange = (e) => {
-
+  const handleChange = async (e) => {
+    try {
+      await setGames({ ...games, [e.target.name]: e.target.value });
+    } catch (error) {
+      console.log(error.message);
     }
+  };
 
-    const handleSubmit = (e) => {
-        e.preventDefault()
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const result = await axios.post(`${BASE_URL}/games`, games);
+
+      navi("/allGames");
+    } catch (error) {
+      console.log(error.message);
     }
+  };
 
-    return (
-        <>
-            {/* Hero Banner */}
-            <div
-                className="position-relative"
-                style={{
-                    backgroundImage:
-                        'url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200")',
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    height: "300px",
-                }}
-            >
-                <div
-                    className="position-absolute top-0 start-0 w-100 h-100"
-                    style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}
-                ></div>
-                <div className="container h-100 position-relative d-flex align-items-center justify-content-center">
-                    <h1 className="display-1 fw-bold text-white text-center">
-                        Add New Game
-                    </h1>
-                </div>
-            </div>
+  return (
+    <>
+      {/* Hero Banner */}
+      <div
+        className="position-relative"
+        style={{
+          backgroundImage:
+            'url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1200")',
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          height: "300px",
+        }}
+      >
+        <div
+          className="position-absolute top-0 start-0 w-100 h-100"
+          style={{ backgroundColor: "rgba(0, 0, 0, 0.7)" }}
+        ></div>
+        <div className="container h-100 position-relative d-flex align-items-center justify-content-center">
+          <h1 className="display-1 fw-bold text-white text-center">
+            Add New Game
+          </h1>
+        </div>
+      </div>
 
-            {/* Contact Content */}
-            <div className="container py-5">
+      {/* Add New Game Form */}
+      <div className="container py-5">
+        <div className="row">
+          <div className="col-lg-12 mx-auto">
+            <div className="card shadow-lg border-0">
+              <div className="card-body p-5">
+                <p className="text-center text-muted mb-4 fs-5">
+                  Let's add some new games to the list.
+                </p>
+
                 <form onSubmit={handleSubmit}>
-                    <div class="input-group mb-3">
-                        <span className="input-group-text">Name</span>
-                        <input type="text" className="form-control" name='name' onChange={handleChange} />
-                        &nbsp; &nbsp;
-                        <span className="input-group-text">Price</span>
-                        <input type="number" className="form-control" name='price' onChange={handleChange} />
-                        &nbsp; &nbsp;
-                        <span for="fieldSelect" className="input-group-text">Category</span>
-                        {/* <input type="text" className="form-control" name='category' onChange={handleChange} /> */}
-                        <select class="form-control" id="fieldSelect" name='category' onChange={handleChange}>
-                            <option selected>Choose one…</option>
-                            {categories.map((item) => (
-                                <option value={item.categoryId}>{item.categoryName}</option>
-                            ))}
-                        </select>
-                    </div>
+                  <div className="input-group mb-3">
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Name &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="text"
+                      className="form-control form-control-lg"
+                      name="name"
+                      onChange={handleChange}
+                    />
+                    &nbsp; &nbsp;
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Price &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="number"
+                      className="form-control form-control-lg"
+                      name="price"
+                      onChange={handleChange}
+                    />
+                    &nbsp; &nbsp;
+                    <span
+                      htmlFor="fieldSelect"
+                      className="input-group-text form-label-lg fw-semibold"
+                    >
+                      Category &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    {/* <input type="text" className="form-control form-control-lg" name='category' onChange={handleChange} /> */}
+                    <select
+                      className="form-control form-control-lg"
+                      id="fieldSelect"
+                      name="categoryId"
+                      value={games.categoryId}
+                      onChange={handleChange}
+                    >
+                      <option value="">Choose one…</option>
+                      {categories.map((item) => (
+                        <option key={item.categoryId} value={item.categoryId}>
+                          {item.categoryName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
-                    <div class="input-group mb-3">
-                        <span className="input-group-text">Platform</span>
-                        <input type="text" className="form-control" name='platform' onChange={handleChange} />
-                        &nbsp; &nbsp;
-                        <span className="input-group-text">Developer</span>
-                        <input type="text" className="form-control" name='developer' onChange={handleChange} />
-                        &nbsp; &nbsp;
-                        <span className="input-group-text">Publisher</span>
-                        <input type="text" className="form-control" name='publisher' onChange={handleChange} />
-                    </div>
+                  <div className="input-group mb-3">
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Platform &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="text"
+                      className="form-control form-control-lg"
+                      name="platform"
+                      onChange={handleChange}
+                    />
+                    &nbsp; &nbsp;
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Developer &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="text"
+                      className="form-control form-control-lg"
+                      name="developer"
+                      onChange={handleChange}
+                    />
+                    &nbsp; &nbsp;
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Publisher &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="text"
+                      className="form-control form-control-lg"
+                      name="publisher"
+                      onChange={handleChange}
+                    />
+                  </div>
 
-                    <div class="input-group mb-3">
-                        <span className="input-group-text">ReleaseDate</span>
-                        <input type="date" className="form-control" name='releaseDate' onChange={handleChange} />
-                        &nbsp; &nbsp;
-                        <span className="input-group-text">Rating</span>
-                        <input type="Number" className="form-control" name='rating' onChange={handleChange} />
-                        &nbsp; &nbsp;
-                        <span className="input-group-text">ReviewCount</span>
-                        <input type="number" className="form-control" name='reviewCount' onChange={handleChange} />
-                    </div>
+                  <div className="input-group mb-3">
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      ReleaseDate &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="date"
+                      className="form-control form-control-lg"
+                      name="releaseDate"
+                      onChange={handleChange}
+                    />
+                    &nbsp; &nbsp;
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Rating &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="Number"
+                      className="form-control form-control-lg"
+                      name="rating"
+                      onChange={handleChange}
+                    />
+                    &nbsp; &nbsp;
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      ReviewCount &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="number"
+                      className="form-control form-control-lg"
+                      name="reviewCount"
+                      onChange={handleChange}
+                    />
+                  </div>
 
-                    <div class="input-group mb-3">
-                        <span className="input-group-text">Description</span>
-                        <input type="text" className="form-control" name='description' onChange={handleChange} />
-                        &nbsp; &nbsp;
-                        <span className="input-group-text">Stock</span>
-                        <input type="number" className="form-control" name='stock' onChange={handleChange} />
-                    </div>
+                  <div className="input-group mb-3">
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Description &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="text"
+                      className="form-control form-control-lg"
+                      name="description"
+                      onChange={handleChange}
+                    />
+                    &nbsp; &nbsp;
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Stock &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="number"
+                      className="form-control form-control-lg"
+                      name="stock"
+                      onChange={handleChange}
+                    />
+                  </div>
 
-                    <button type="submit" className="btn btn-primary btn-lg w-100 shadow" >
-                        Submit
-                    </button>
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-lg w-100 shadow"
+                  >
+                    Submit
+                  </button>
                 </form>
+              </div>
             </div>
-        </>
-    )
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }
 
-export default AddGames
+export default AddGames;

@@ -10,18 +10,17 @@ function Home() {
 
   const fetchGames = async () => {
     try {
-      const result = await axios.get('http://localhost:3000/games');
+      const result = await axios.get("http://localhost:3000/games");
 
       setGames(result.data.data);
-
     } catch (error) {
       console.log(error.message);
     }
-  }
+  };
 
   useEffect(() => {
     fetchGames();
-  }, [])
+  }, []);
 
   return (
     <>
@@ -45,9 +44,8 @@ function Home() {
         <div className="container py-5 position-relative" style={{ zIndex: 1 }}>
           <div className="row align-items-center min-vh-75 mg-5">
             <div className="col-lg-6">
-              <h1 className="display-3 fw-bold text-white">
-                Welcome to Games Hub
-              </h1>
+              <p className="display-6 text-white">Welcome to</p>
+              <h1 className="display-3 fw-bold text-white">Games Hub</h1> <br />
               <p className="lead fs-4 text-light">
                 Find your favorite game and Order now!
               </p>
@@ -59,44 +57,27 @@ function Home() {
             </div>
 
             <div className="col-lg-6">
-              {/* Small Carousel */}
               <div
-                id="smallCarousel"
+                id="carouselExampleAutoplaying"
                 className="carousel slide"
                 data-bs-ride="carousel"
               >
-                {/* <div className="carousel-inner rounded-4 shadow-lg">
-                  {hero.map((item, index) => (
-                    <div className={`carousel-item ${index === 0 ? "active" : ""}`} key={index}>
-                      <img
-                        src={item.Image}
-                        className="d-block w-100"
-                        alt="Gaming 1"
-                        style={{ height: "250px", objectFit: "cover" }}
-                      />
-                    </div>
-                  ))}
-                </div> */}
-
-                <div className="carousel-inner rounded-4 shadow-lg">                 
-                  {games.filter((item) => item.id < 6)
-                  .map((item) => (
-                    <div className={`carousel-item ${item.id === 1 ? "active" : ""}`} key={item._id}>
+                <div className="carousel-inner rounded-4 shadow-lg">
+                  {games.map((item) => {
+                    <div className="carousel-item active">
                       <img
                         src={item.image}
                         className="d-block w-100"
-                        alt="Gaming 1"
-                        style={{ height: "250px", objectFit: "cover" }}
+                        alt={item.name}
                       />
-                    </div>
-                  ))}
+                    </div>;
+                  })}
                 </div>
-
-                {/* Carousel Controls */}
+                ;
                 <button
                   className="carousel-control-prev"
                   type="button"
-                  data-bs-target="#smallCarousel"
+                  data-bs-target="#carouselExampleAutoplaying"
                   data-bs-slide="prev"
                 >
                   <span
@@ -108,7 +89,7 @@ function Home() {
                 <button
                   className="carousel-control-next"
                   type="button"
-                  data-bs-target="#smallCarousel"
+                  data-bs-target="#carouselExampleAutoplaying"
                   data-bs-slide="next"
                 >
                   <span
@@ -117,47 +98,6 @@ function Home() {
                   ></span>
                   <span className="visually-hidden">Next</span>
                 </button>
-
-                {/* Indicators */}
-                <div
-                  className="carousel-indicators"
-                  style={{ bottom: "-30px" }}
-                >
-                  {games.filter((item) => item.id < 6)
-                  .map((item) => {
-
-                    <button
-                      key={item._id}
-                      type="button"
-                      data-bs-target="#smallCarousel"
-                      className="active"                    
-                      aria-current="true"
-                      data-bs-slide-to={item.id}
-                      aria-label="Slide"
-                    ></button>
-                  
-                  })}
-                  {/* <button
-                    type="button"
-                    data-bs-target="#smallCarousel"
-                    className="active"                    
-                    aria-current="true"
-                    data-bs-slide-to="0"
-                    aria-label="Slide 1"
-                  ></button>
-                  <button
-                    type="button"
-                    data-bs-target="#smallCarousel"
-                    data-bs-slide-to="1"                    
-                    aria-label="Slide 2"
-                  ></button>
-                  <button
-                    type="button"
-                    data-bs-target="#smallCarousel"
-                    data-bs-slide-to="2"
-                    aria-label="Slide 3"
-                  ></button> */}
-                </div>
               </div>
             </div>
           </div>
@@ -167,8 +107,9 @@ function Home() {
       {/* Features Section */}
       <div className="container">
         <div className="row g-3 mt-2">
-          {games.filter((item) => item.id < 9)
-            .map((item) => (            
+          {games
+            .filter((item) => item.id < 9)
+            .map((item) => (
               <GameCard prop={item} key={item.id} />
             ))}
         </div>
