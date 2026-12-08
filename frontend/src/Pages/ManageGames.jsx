@@ -18,7 +18,7 @@ export default function ManageGames() {
 
   const fetchCateogries = async () => {
     try {
-      const result = await axios.get("http://localhost:3000/category");
+      const result = await axios.get("http://localhost:3000/api/categories");
 
       setCategories(result.data.data);
     } catch (error) {
@@ -29,18 +29,10 @@ export default function ManageGames() {
   // Fetch Games
   const fetchGames = async () => {
     try {
-      const result = await axios.get("http://localhost:3000/games");
-
-      if (!result) {
-        return (
-          <div className="container">
-            <h1>No Games Found</h1>
-          </div>
-        );
-      }
-
-      setGames(result.data.data);
+      const result = await axios.get("http://localhost:3000/api/games");
+      console.log("GAMES RESPONSE:", result.data.data);
       fetchCateogries();
+      setGames(result.data.data);
     } catch (error) {
       console.error("Could not load games.", error);
     }
@@ -49,6 +41,15 @@ export default function ManageGames() {
   useEffect(() => {
     fetchGames();
   }, []);
+
+  const deleteData = async (id) => {
+    try {
+      await axios.delete(`http://localhost:3000/api/games/${id}`);
+      await fetchGames();
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
 
   return (
     <>
@@ -97,7 +98,7 @@ export default function ManageGames() {
 
           {/* Games */}
           {gameToShow.map((game) => (
-            <GameCardTest key={game._id} prop={game} />
+            <GameCardTest key={game._id} prop={game} onDelete={deleteData} />
           ))}
         </div>
       </div>

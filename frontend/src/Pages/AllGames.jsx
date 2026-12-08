@@ -16,7 +16,7 @@ export default function AllGames() {
 
   const fetchCateogries = async () => {
     try {
-      const result = await axios.get("http://localhost:3000/category");
+      const result = await axios.get("http://localhost:3000/api/categories");
 
       setCategories(result.data.data);
     } catch (error) {
@@ -27,7 +27,7 @@ export default function AllGames() {
   // Fetch Games
   const fetchGames = async () => {
     try {
-      const result = await axios.get("http://localhost:3000/games");
+      const result = await axios.get("http://localhost:3000/api/games");
 
       if (!result) {
         return (

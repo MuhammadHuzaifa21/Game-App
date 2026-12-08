@@ -10,7 +10,7 @@ function Home() {
 
   const fetchGames = async () => {
     try {
-      const result = await axios.get("http://localhost:3000/games");
+      const result = await axios.get("http://localhost:3000/api/games");
 
       setGames(result.data.data);
     } catch (error) {

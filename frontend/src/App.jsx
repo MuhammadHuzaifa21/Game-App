@@ -9,6 +9,7 @@ import GameDetail from "./Pages/GameDetail";
 import AllGames from "./Pages/AllGames";
 import ManageGames from "./Pages/ManageGames";
 import AddGames from "./Pages/AddGames";
+import EditGame from "./Pages/EditGame";
 
 function App() {
   return (
@@ -22,12 +23,12 @@ function App() {
 
               <Route path="/allGames" element={<AllGames />} />
               <Route path="/gameDetail/:id" element={<GameDetail />} />
-              <Route path="/manageGames" element={<ManageGames />} />              
+              <Route path="/manageGames" element={<ManageGames />} />
               <Route path="/addGame" element={<AddGames />} />
-              
+              <Route path="/editGame/:id" element={<EditGame />} />
+
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
-              
             </Routes>
           </main>
           <Footer />
