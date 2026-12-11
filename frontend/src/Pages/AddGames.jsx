@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 function AddGames() {
   const navi = useNavigate();
   const [games, setGames] = useState({
+    image: "",
+    imageFile: null,
     name: "",
     price: "",
     categoryId: "",
@@ -24,7 +26,7 @@ function AddGames() {
 
   const fetchCateogries = async () => {
     try {
-      const result = await axios.get(`${BASE_URL}/category`);
+      const result = await axios.get(`${BASE_URL}/categories`);
 
       setCategories(result.data.data);
     } catch (error) {
@@ -39,6 +41,17 @@ function AddGames() {
   const handleChange = async (e) => {
     try {
       await setGames({ ...games, [e.target.name]: e.target.value });
+    } catch (error) {
+      console.log(error.message);
+    }
+  };
+
+  const handleImageChange = async (e) => {
+    try {
+      const file = await e.target.files?.[0];
+      if (file) {
+        setGames((prev) => ({ ...prev, imageFile: file }));
+      }
     } catch (error) {
       console.log(error.message);
     }
@@ -91,6 +104,16 @@ function AddGames() {
 
                 <form onSubmit={handleSubmit}>
                   <div className="input-group mb-3">
+                    <span className="input-group-text form-label-lg fw-semibold">
+                      Image &nbsp; <span className="text-danger">*</span>
+                    </span>
+                    <input
+                      type="file"
+                      className="form-control form-control-lg"
+                      name="image"
+                      onChange={handleChange}
+                    />
+                    &nbsp; &nbsp;
                     <span className="input-group-text form-label-lg fw-semibold">
                       Name &nbsp; <span className="text-danger">*</span>
                     </span>

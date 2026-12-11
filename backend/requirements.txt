@@ -1,1 +1,1 @@
-npm i nodemon express mongoose cors dotenv
+npm i nodemon express mongoose cors dotenv multer

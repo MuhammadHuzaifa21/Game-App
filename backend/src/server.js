@@ -5,6 +5,7 @@ import cors from "cors";
 import connectDB from "./models/connect.js";
 import categoryRoute from "./routes/categoryRoute.js";
 import gamesRoute from "./routes/gamesRoute.js";
+import uploadRoute from "./routes/upload.js";
 
 dotenv.config();
 
@@ -22,6 +23,10 @@ app.use("/api/categories", categoryRoute);
 // ----- //
 // GAMES //
 app.use("/api/games", gamesRoute);
+
+// ------------ //
+// IMAGE UPLOAD
+app.use("/upload", uploadRoute);
 
 const startServer = async () => {
   try {
